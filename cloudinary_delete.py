@@ -224,17 +224,24 @@ def main() -> int:
     except Exception as e:
         actions.append({"error": str(e)})
     dir_deleted_json = DIR_DELETED_JSON.expanduser().resolve()
-    if not dir_deleted_json.exists() or not dir_deleted_json.is_dir():
-        dir_deleted_json.mkdir(parents=True, exist_ok=True)
- 
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_path =   Path(f"cloudinary_delete_report_{ts}.json")
-    deleted_path = (dir_deleted_json / report_path)
-    deleted_path.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")
+
+     
+
+    # Create if missing
+    dir_deleted_json.mkdir(parents=True, exist_ok=True)
+
+    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"cloudinary_delete_report_{ts}.json"
+    deleted_path = dir_deleted_json / filename
+
+    deleted_path.write_text(
+        json.dumps(actions, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
 
     print(f"\nReport written: {deleted_path.resolve()}")
     print(json.dumps(actions, indent=2, ensure_ascii=False))
-    return 0
+
 
 
 if __name__ == "__main__":

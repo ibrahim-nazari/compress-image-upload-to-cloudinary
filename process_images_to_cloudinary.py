@@ -24,7 +24,7 @@ INPUT_DIR = Path("./images")
 DIR_UPLOADED_JSON = Path("./uploaded_report")
 
 # Optional Cloudinary folder (uploads will be under this folder in Cloudinary)
-CLOUDINARY_FOLDER = "my-assets"  # or None
+CLOUDINARY_FOLDER = "modell-1"  # or None
 
 # WebP settings
 WEBP_QUALITY = 80        # typical: 70-85
@@ -249,7 +249,7 @@ def main() -> int:
     dir_uploaded_json = DIR_UPLOADED_JSON.expanduser().resolve()
     if not dir_uploaded_json.exists() or not dir_uploaded_json.is_dir():
         dir_uploaded_json.mkdir(parents=True, exist_ok=True)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    ts = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     uploaded_file_json =   Path(f"uploaded_files_report_{ts}.json")
     uploaded_file_manifies =   Path(f"upload_manifest_report_{ts}.json")
     manifest_path = (dir_uploaded_json / uploaded_file_manifies)
