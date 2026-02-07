@@ -1,0 +1,121 @@
+[
+  {
+    "action": "delete_resources_by_prefix",
+    "prefix": "my-assets/",
+    "resource_type": "image",
+    "type": "upload",
+    "invalidate": false,
+    "result": {
+      "deleted": {
+        "my-assets/15898CE9-6BF5-4E12-B8E8-615103D3F75B": "deleted",
+        "my-assets/1addf_1-1": "deleted",
+        "my-assets/1grt_1_1": "deleted",
+        "my-assets/3B9E173C-52C6-483B-B998-E78F82679CD3": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-1": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-25": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-3": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-35": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-4 (1)": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-4": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-7": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-8-1300x398-1": "deleted",
+        "my-assets/3d-Led-Leuchtbuchstaben-922-604x800-2": "deleted",
+        "my-assets/48FAC27D-996E-4A96-AF3F-0E4DEE153427": "deleted",
+        "my-assets/9C67E6CB-2BB4-4FDD-8060-A20FB6BC3151": "deleted",
+        "my-assets/leuchtbuchstaben-275": "deleted",
+        "my-assets/leuchtbuchstaben-378": "deleted",
+        "my-assets/leuchtbuchstaben-mus-1300x800-1": "deleted"
+      },
+      "deleted_counts": {
+        "my-assets/15898CE9-6BF5-4E12-B8E8-615103D3F75B": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/1addf_1-1": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/1grt_1_1": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3B9E173C-52C6-483B-B998-E78F82679CD3": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-1": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-25": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-3": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-35": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-4 (1)": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-4": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-7": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-8-1300x398-1": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/3d-Led-Leuchtbuchstaben-922-604x800-2": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/48FAC27D-996E-4A96-AF3F-0E4DEE153427": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/9C67E6CB-2BB4-4FDD-8060-A20FB6BC3151": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/leuchtbuchstaben-275": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/leuchtbuchstaben-378": {
+          "original": 1,
+          "derived": 0
+        },
+        "my-assets/leuchtbuchstaben-mus-1300x800-1": {
+          "original": 1,
+          "derived": 0
+        }
+      },
+      "partial": false
+    }
+  },
+  {
+    "action": "subfolders_found",
+    "folder": "my-assets",
+    "count": 0,
+    "folders": []
+  },
+  {
+    "action": "delete_folder",
+    "folder": "my-assets",
+    "result": {
+      "deleted": [
+        "my-assets"
+      ]
+    }
+  }
+]

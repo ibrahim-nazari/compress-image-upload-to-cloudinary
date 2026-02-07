@@ -1,0 +1,20 @@
+# env
+.env
+.venv/
+venv/
+env/
+
+# python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# outputs (optional)
+upload_manifest.json
+uploaded_files.json
