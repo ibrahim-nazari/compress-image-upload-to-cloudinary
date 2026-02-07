@@ -4,6 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
+from datetime import datetime
 
 from dotenv import load_dotenv
 from PIL import Image, ImageOps
@@ -20,6 +21,7 @@ import cloudinary.uploader
 # Windows: Path(r"C:\Users\You\Pictures\images")
 # macOS/Linux: Path("/Users/you/Pictures/images")
 INPUT_DIR = Path("./images")
+DIR_UPLOADED_JSON = Path("./uploaded_report")
 
 # Optional Cloudinary folder (uploads will be under this folder in Cloudinary)
 CLOUDINARY_FOLDER = "my-assets"  # or None
@@ -244,8 +246,14 @@ def main() -> int:
                 results.append({"source": str(src), "error": str(e)})
 
     # Write JSON outputs in the same folder as INPUT_DIR
-    manifest_path = (input_dir / MANIFEST_JSON_NAME)
-    simple_path = (input_dir / SIMPLE_LIST_JSON_NAME)
+    dir_uploaded_json = DIR_UPLOADED_JSON.expanduser().resolve()
+    if not dir_uploaded_json.exists() or not dir_uploaded_json.is_dir():
+        dir_uploaded_json.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    uploaded_file_json =   Path(f"uploaded_files_report_{ts}.json")
+    uploaded_file_manifies =   Path(f"upload_manifest_report_{ts}.json")
+    manifest_path = (dir_uploaded_json / uploaded_file_manifies)
+    simple_path = (dir_uploaded_json / uploaded_file_json)
 
     manifest_path.write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
 

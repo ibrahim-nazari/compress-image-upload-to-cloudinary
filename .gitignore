@@ -3,6 +3,7 @@
 .venv/
 venv/
 env/
+/images
 
 # python caches
 __pycache__/
@@ -18,3 +19,6 @@ __pycache__/
 # outputs (optional)
 upload_manifest.json
 uploaded_files.json
+cloudinary_delete_report_*
+uploaded_report
+deleted_report

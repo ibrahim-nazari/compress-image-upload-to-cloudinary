@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 import cloudinary
 import cloudinary.uploader
 import cloudinary.api
-
+DIR_DELETED_JSON = Path("./uploaded_report")
 
 def configure_cloudinary() -> None:
     """
@@ -223,12 +223,16 @@ def main() -> int:
 
     except Exception as e:
         actions.append({"error": str(e)})
-
+    dir_deleted_json = DIR_DELETED_JSON.expanduser().resolve()
+    if not dir_deleted_json.exists() or not dir_deleted_json.is_dir():
+        dir_deleted_json.mkdir(parents=True, exist_ok=True)
+ 
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_path = Path(args.report) if args.report else Path(f"cloudinary_delete_report_{ts}.json")
-    report_path.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")
+    report_path =   Path(f"cloudinary_delete_report_{ts}.json")
+    deleted_path = (dir_deleted_json / report_path)
+    deleted_path.write_text(json.dumps(actions, indent=2, ensure_ascii=False), encoding="utf-8")
 
-    print(f"\nReport written: {report_path.resolve()}")
+    print(f"\nReport written: {deleted_path.resolve()}")
     print(json.dumps(actions, indent=2, ensure_ascii=False))
     return 0
 
