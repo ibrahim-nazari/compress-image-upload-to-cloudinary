@@ -5,6 +5,9 @@ import tempfile
 from pathlib import Path
 from typing import Dict, Any, List, Optional, Tuple
 from datetime import datetime
+import re
+import unicodedata
+
 
 from dotenv import load_dotenv
 from PIL import Image, ImageOps
@@ -24,7 +27,7 @@ INPUT_DIR = Path("./images")
 DIR_UPLOADED_JSON = Path("./uploaded_report")
 
 # Optional Cloudinary folder (uploads will be under this folder in Cloudinary)
-CLOUDINARY_FOLDER = "modell-1"  # or None
+CLOUDINARY_FOLDER = "Drucksachen"  # or None
 
 # WebP settings
 WEBP_QUALITY = 80        # typical: 70-85
@@ -39,7 +42,7 @@ SIMPLE_LIST_JSON_NAME = "uploaded_files.json"
 MANIFEST_JSON_NAME = "upload_manifest.json"
 
 
-SUPPORTED_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".gif"}
+SUPPORTED_EXTS = {".jpg",".webp", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".gif"}
 
 
 def has_alpha(img: Image.Image) -> bool:
@@ -50,10 +53,32 @@ def has_alpha(img: Image.Image) -> bool:
     return False
 
 
+_slug_keep = re.compile(r"[^A-Za-z0-9_-]+")   # everything else -> '-'
+_dash_collapse = re.compile(r"-{2,}")
+
+def _slugify_segment(seg: str) -> str:
+    # Normalize unicode (keeps e.g. “ä” as a single codepoint; we just treat it as “unusual” below)
+    seg = unicodedata.normalize("NFKC", seg)
+
+    # Convert whitespace (including tabs etc.) to dash
+    seg = re.sub(r"\s+", "-", seg)
+
+    # Replace all non [A-Za-z0-9_-] with dash
+    seg = _slug_keep.sub("-", seg)
+
+    # Collapse multiple dashes and trim
+    seg = _dash_collapse.sub("-", seg).strip("-")
+
+    # Avoid empty segment names (can happen if filename is only symbols)
+    return seg or "file"
+
 def safe_rel_no_ext(input_dir: Path, file_path: Path) -> str:
-    rel = file_path.relative_to(input_dir)
-    rel_no_ext = rel.with_suffix("")  # remove extension
-    return str(rel_no_ext).replace(os.sep, "/")
+    rel = file_path.relative_to(input_dir).with_suffix("")  # remove extension
+
+    # Build a public_id-like path, but sanitize each segment
+    parts = [_slugify_segment(p) for p in rel.parts]
+    return "/".join(parts)
+
 
 
 def configure_cloudinary() -> None:

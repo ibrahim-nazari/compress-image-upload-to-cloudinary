@@ -10,6 +10,7 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+bash.exe.stackdump
 
 # tooling
 .pytest_cache/
